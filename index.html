@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Wallet Balance Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Multi-Wallet Balance Dashboard</h1>
+      <p class="subtitle">Pantau saldo beberapa wallet kripto (EVM &amp; Solana) dalam satu tempat. Hanya baca &mdash; tidak pernah meminta private key atau seed phrase.</p>
+      <div class="controls">
+        <div class="currency-toggle" role="group" aria-label="Mata uang tampilan">
+          <button type="button" id="btnUsd" class="toggle-btn active">USD</button>
+          <button type="button" id="btnIdr" class="toggle-btn">IDR</button>
+        </div>
+        <button type="button" id="btnToggleHide" class="btn btn-secondary">Sembunyikan Saldo</button>
+        <button type="button" id="btnRefresh" class="btn btn-primary">Muat Ulang</button>
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Ringkasan portofolio">
+      <div class="stat-card">
+        <span class="stat-label">Total Nilai Portofolio</span>
+        <span class="stat-value" id="statTotal">&mdash;</span>
+        <span class="stat-sub" id="statTotalSub">Tambahkan wallet untuk mulai</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Wallet Terpantau</span>
+        <span class="stat-value" id="statWallets">0</span>
+        <span class="stat-sub" id="statWalletsSub">belum ada wallet</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Perubahan 24 Jam (estimasi)</span>
+        <span class="stat-value" id="statChange">&mdash;</span>
+        <span class="stat-sub">berdasarkan harga CoinGecko</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Jumlah Aset</span>
+        <span class="stat-value" id="statAssets">0</span>
+        <span class="stat-sub">jenis aset dengan saldo &gt; 0</span>
+      </div>
+    </section>
+
+    <p class="price-note" id="priceNote" hidden></p>
+
+    <section class="allocation" aria-label="Alokasi aset">
+      <h2>Alokasi Aset</h2>
+      <div id="allocationList" class="allocation-list"></div>
+      <p class="empty-note" id="allocationEmpty">Belum ada data alokasi. Tambahkan wallet dan muat saldo terlebih dahulu.</p>
+    </section>
+
+    <section class="wallets" aria-label="Daftar wallet">
+      <h2>Wallet Saya</h2>
+      <div id="walletList" class="wallet-list"></div>
+      <div class="empty-state" id="emptyState">
+        <p><strong>Belum ada wallet.</strong></p>
+        <p>Tambahkan alamat wallet publik kamu di bawah ini. Aplikasi hanya membaca saldo lewat RPC publik &mdash; dana kamu tetap aman di wallet kamu sendiri.</p>
+      </div>
+    </section>
+
+    <section class="add-wallet" aria-label="Tambah wallet">
+      <h2>Tambah Wallet</h2>
+      <form id="addWalletForm" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="inputLabel">Label wallet</label>
+            <input type="text" id="inputLabel" placeholder="cth: Wallet Binance, Dompet Utama" maxlength="40" autocomplete="off">
+          </div>
+          <div class="form-field">
+            <label for="inputChain">Jaringan</label>
+            <select id="inputChain">
+              <option value="ethereum">Ethereum (ETH)</option>
+              <option value="bsc">BNB Chain (BNB)</option>
+              <option value="polygon">Polygon (MATIC)</option>
+              <option value="arbitrum">Arbitrum (ETH)</option>
+              <option value="base">Base (ETH)</option>
+              <option value="optimism">Optimism (ETH)</option>
+              <option value="solana">Solana (SOL)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="inputAddress">Alamat wallet publik</label>
+          <input type="text" id="inputAddress" placeholder="0x... untuk EVM, atau alamat base58 untuk Solana" autocomplete="off" spellcheck="false">
+        </div>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary">Tambah Wallet</button>
+        <p class="security-note">Jangan pernah memasukkan private key atau seed phrase ke aplikasi apa pun. Aplikasi ini hanya butuh alamat publik (yang diawali 0x untuk EVM, atau alamat base58 untuk Solana).</p>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>Saldo diambil dari RPC publik tiap jaringan dan harga dari CoinGecko (API publik, tanpa kunci). Data wallet tersimpan hanya di browser kamu (localStorage). Aplikasi ini tidak mengirim, menyimpan, atau mengeksekusi transaksi apa pun.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
