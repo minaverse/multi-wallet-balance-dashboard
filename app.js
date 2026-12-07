@@ -663,7 +663,7 @@ function renderWallets() {
       }).join('') + '</tbody></table>';
     }
     var totalLine = (!b.loading && !b.error)
-      ? '<p class="wallet-total">Total: ' + escapeHtml(fmtFiat(b.totalUsd)) + '</p>'
+      ? '<p class="wallet-total">Total: ' + escapeHtml(fmtFiat(b.totalUsd)) + (b.assets.length ? ' · ' + b.assets.length + ' koin' : '') + '</p>'
       : '';
     return '<article class="wallet-card" data-id="' + escapeHtml(w.id) + '">' +
       '<div class="wallet-head">' +
