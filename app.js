@@ -59,7 +59,8 @@ var CHAINS = {
     ]
   },
   solana: {
-    name: 'Solana', symbol: 'SOL', rpc: 'https://api.mainnet-beta.solana.com',
+    name: 'Solana', symbol: 'SOL',
+    rpcs: ['https://api.mainnet-beta.solana.com', 'https://solana-rpc.publicnode.com'],
     priceId: 'solana', decimals: 9,
     tokens: [
       { symbol: 'USDC', mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v' },
@@ -251,6 +252,19 @@ function rpcCall(url, method, params) {
   });
 }
 
+// RPC utama Solana sering membatasi akses dari browser, jadi coba
+// beberapa endpoint berurutan sampai ada yang menjawab.
+function rpcCallSolana(method, params) {
+  var urls = CHAINS.solana.rpcs.slice();
+  var attempt = function (i) {
+    return rpcCall(urls[i], method, params).catch(function (err) {
+      if (i + 1 < urls.length) return attempt(i + 1);
+      throw err;
+    });
+  };
+  return attempt(0);
+}
+
 function hexToAmount(hex, decimals) {
   if (!hex) return 0;
   try {
@@ -287,9 +301,9 @@ function fetchEvmWallet(wallet) {
 
 function fetchSolanaWallet(wallet) {
   var chain = CHAINS.solana;
-  var balanceJob = rpcCall(chain.rpc, 'getBalance', [wallet.address])
+  var balanceJob = rpcCallSolana('getBalance', [wallet.address])
     .then(function (res) { return { symbol: 'SOL', amount: (res.value || 0) / 1e9 }; });
-  var tokenJob = rpcCall(chain.rpc, 'getTokenAccountsByOwner', [
+  var tokenJob = rpcCallSolana('getTokenAccountsByOwner', [
     wallet.address,
     { programId: 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA' },
     { encoding: 'jsonParsed' }
