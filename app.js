@@ -789,6 +789,10 @@ $('btnToggleHide').addEventListener('click', function () {
 
 $('btnRefresh').addEventListener('click', refreshAll);
 
+$('btnDemoWallet').addEventListener('click', function () {
+  addWallet('Demo Ethereum', 'ethereum', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045');
+});
+
 $('walletList').addEventListener('click', function (e) {
   var target = e.target;
   var copyAddr = target.getAttribute && target.getAttribute('data-copy');

@@ -26,7 +26,7 @@ lalu buka `http://localhost:8000`.
 ## Cara memakai
 
 1. Isi label wallet (misal: "Wallet Binance"), pilih jaringan, lalu tempel **alamat publik** wallet kamu.
-2. Klik **Tambah Wallet**. Saldo akan dimuat otomatis.
+2. Klik **Tambah Wallet**. Saldo akan dimuat otomatis. Untuk melihat contoh daftar koin, klik **Coba Wallet Demo** — wallet demo Ethereum akan ditambahkan sekali tap.
 3. Gunakan tombol **USD / IDR** untuk mengganti mata uang tampilan, **Sembunyikan Saldo** untuk menyembunyikan angka saat berbagi layar, dan **Muat Ulang** untuk memperbarui saldo.
 4. Klik **Salin** untuk menyalin alamat, atau **Hapus** untuk menghapus wallet dari dashboard (dengan konfirmasi).
 
