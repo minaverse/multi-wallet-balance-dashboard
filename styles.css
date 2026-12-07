@@ -257,6 +257,10 @@ section h2 {
   font-variant-numeric: tabular-nums;
 }
 
+.coin-change { font-size: 0.85em; margin-left: 0.25rem; }
+.coin-change.positive { color: var(--accent-2); }
+.coin-change.negative { color: var(--danger); }
+
 .wallet-total {
   font-weight: 700;
   margin: 8px 0 0;
