@@ -656,8 +656,10 @@ function renderWallets() {
       rows = '<p class="wallet-status">Tidak ada saldo untuk koin yang ada harganya di CoinGecko.</p>';
     } else {
       rows = '<table class="balance-table"><tbody>' + b.assets.map(function (a) {
+        var chg = (a.change24h === undefined || a.change24h === null) ? '' :
+          ' <span class="coin-change ' + (a.change24h >= 0 ? 'positive' : 'negative') + '">' + escapeHtml(fmtPct(a.change24h)) + '</span>';
         return '<tr><td>' + escapeHtml(a.symbol) + ' — ' + escapeHtml(state.hidden ? '••••••' : fmtCrypto(a.amount)) + '</td>' +
-          '<td>' + escapeHtml(fmtFiat(a.usdValue)) + '</td></tr>';
+          '<td>' + escapeHtml(fmtFiat(a.usdValue)) + chg + '</td></tr>';
       }).join('') + '</tbody></table>';
     }
     var totalLine = (!b.loading && !b.error)
