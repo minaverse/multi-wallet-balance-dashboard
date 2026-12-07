@@ -6,8 +6,8 @@ Dashboard untuk memantau saldo beberapa wallet kripto (EVM & Solana) dalam satu 
 
 - Tambah wallet publik dengan label sendiri; daftar wallet tersimpan di browser (localStorage).
 - Jaringan yang didukung:
-  - EVM: Ethereum, BNB Chain, Polygon, Arbitrum, Base, Optimism (saldo native + USDT/USDC)
-  - Solana: saldo SOL + USDC/USDT (SPL)
+  - EVM: Ethereum, BNB Chain, Polygon, Arbitrum, Base, Optimism — saldo native + daftar koin (50 koin teratas per jaringan yang ada harganya di CoinGecko)
+  - Solana: saldo SOL + daftar token SPL (50 koin teratas yang ada harganya di CoinGecko)
 - Total nilai portofolio dengan pilihan mata uang **USD / IDR**.
 - Alokasi aset (per simbol), estimasi perubahan 24 jam (berdasarkan harga CoinGecko).
 - Sembunyikan/tampilkan saldo, tombol muat ulang, hapus wallet dengan konfirmasi.
@@ -32,8 +32,8 @@ lalu buka `http://localhost:8000`.
 
 ## Sumber data
 
-- Saldo EVM: RPC publik tiap jaringan (`eth_getBalance` dan `eth_call` untuk `balanceOf` USDT/USDC).
-- Saldo Solana: RPC publik `api.mainnet-beta.solana.com` (`getBalance` dan `getTokenAccountsByOwner`).
+- Saldo EVM: RPC publik tiap jaringan — `eth_getBalance` untuk native, dan satu panggilan Multicall3 (`balanceOf` + `decimals`) untuk mengecek 50 koin teratas per jaringan; hanya koin yang saldonya > 0 dan ada harganya di CoinGecko yang ditampilkan, diurutkan dari nilainya yang terbesar.
+- Saldo Solana: RPC publik `api.mainnet-beta.solana.com` dengan cadangan `solana-rpc.publicnode.com` (`getBalance` dan `getTokenAccountsByOwner`); semua akun token SPL dibaca, lalu hanya yang ada di daftar 50 koin teratas CoinGecko yang ditampilkan.
 - Harga USD/IDR dan perubahan 24 jam: CoinGecko API publik (tanpa kunci). Jika harga gagal dimuat, aplikasi memakai harga terakhir yang tersimpan dan menampilkan peringatan.
 
 ## Catatan keamanan
@@ -41,4 +41,4 @@ lalu buka `http://localhost:8000`.
 - Masukkan **hanya alamat publik**. Alamat EVM diawali `0x`, alamat Solana berupa 32–44 karakter base58.
 - Jangan pernah memasukkan private key (64 karakter heksadesimal) atau seed phrase (12/24 kata) ke aplikasi apa pun, termasuk aplikasi ini — aplikasi ini akan menolaknya.
 - RPC publik dan API gratis bisa lambat atau gagal sesekali; jika satu wallet gagal dimuat, wallet lain tetap ditampilkan dan kamu bisa menekan **Muat Ulang**.
-- Token yang dipantau adalah USDT/USDC dengan kontrak yang umum dipakai di tiap jaringan; token lain belum ditampilkan.
+- Daftar koin yang dilacak adalah 50 koin teratas per jaringan berdasarkan kapitalisasi pasar CoinGecko (diverifikasi 2026-12-07), plus WETH/stETH/WBNB/WMATIC. Koin di luar daftar itu tidak ditampilkan, meskipun ada saldonya.
