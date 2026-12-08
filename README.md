@@ -61,3 +61,9 @@ lalu buka `http://localhost:8000`.
 - Jangan pernah memasukkan private key (64 karakter heksadesimal) atau seed phrase (12/24 kata) ke aplikasi apa pun, termasuk aplikasi ini — aplikasi ini akan menolaknya.
 - RPC publik dan API gratis bisa lambat atau gagal sesekali; jika satu wallet gagal dimuat, wallet lain tetap ditampilkan dan kamu bisa menekan **Muat Ulang**.
 - Daftar koin yang dilacak adalah 50 koin teratas per jaringan berdasarkan kapitalisasi pasar CoinGecko (diverifikasi 2026-12-07), plus WETH/stETH/WBNB/WMATIC. Koin di luar daftar itu tidak ditampilkan, meskipun ada saldonya. Tiap baris koin menampilkan perubahan harga 24 jam. Kartu wallet menampilkan jumlah koin yang terdaftar.
+
+## Contributors
+
+Thanks to all contributors ❤
+
+[![Contributors](https://contrib.rocks/image?repo=minaverse/multi-wallet-balance-dashboard)](https://github.com/minaverse/multi-wallet-balance-dashboard/graphs/contributors)
