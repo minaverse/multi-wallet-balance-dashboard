@@ -2,6 +2,10 @@
 
 Dashboard untuk memantau saldo beberapa wallet kripto (EVM & Solana) dalam satu tempat. Aplikasi ini **hanya baca (read-only)**: tidak pernah meminta private key atau seed phrase, tidak menyimpan dana, dan tidak mengeksekusi transaksi apa pun.
 
+## Tampilan
+
+![Dashboard dengan wallet demo](screenshot-demo.png)
+
 ## Fitur
 
 - Tambah wallet publik dengan label sendiri; daftar wallet tersimpan di browser (localStorage).
