@@ -15,6 +15,7 @@ Dashboard untuk memantau saldo beberapa wallet kripto (EVM & Solana) dalam satu 
 - Total nilai portofolio dengan pilihan mata uang **USD / IDR**.
 - Alokasi aset (per simbol), estimasi perubahan 24 jam (berdasarkan harga CoinGecko).
 - Sembunyikan/tampilkan saldo, tombol muat ulang, hapus wallet dengan konfirmasi.
+- Export portfolio ke CSV: tombol Export CSV mengunduh semua wallet, aset, jumlah, nilai USD, dan perubahan 24 jam dalam satu file `portfolio-YYYY-MM-DD.csv`.
 - Validasi alamat: format EVM (`0x...`) dan Solana (base58) dicek, alamat duplikat ditolak, dan apa pun yang berbentuk private key atau seed phrase **ditolak** dengan pesan yang jelas.
 
 ## Cara membuka

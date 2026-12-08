@@ -685,6 +685,7 @@ function render() {
   $('btnUsd').classList.toggle('active', state.currency === 'USD');
   $('btnIdr').classList.toggle('active', state.currency === 'IDR');
   $('btnToggleHide').textContent = state.hidden ? 'Tampilkan Saldo' : 'Sembunyikan Saldo';
+  $('btnExportCsv').disabled = state.wallets.length === 0;
   renderSummary();
   renderAllocation();
   renderWallets();
@@ -762,6 +763,54 @@ function fallbackCopy(text) {
   document.body.removeChild(ta);
 }
 
+// ---------- Export CSV ----------
+
+function csvEscape(value) {
+  var s = String(value === undefined || value === null ? '' : value);
+  if (s.indexOf(',') !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function exportCsv() {
+  if (state.wallets.length === 0) return;
+  var lines = [];
+  lines.push(['Wallet', 'Jaringan', 'Alamat', 'Simbol', 'Jumlah', 'Nilai USD', 'Perubahan 24j (%)'].map(csvEscape).join(','));
+  var grandTotal = 0;
+  state.wallets.forEach(function (w) {
+    var chain = CHAINS[w.chain];
+    var b = state.balances[w.id] || { assets: [], totalUsd: 0 };
+    grandTotal += b.totalUsd || 0;
+    if (!b.assets || b.assets.length === 0) {
+      lines.push([w.label, chain.name, w.address, '', '', '', ''].map(csvEscape).join(','));
+      return;
+    }
+    b.assets.forEach(function (a) {
+      lines.push([
+        w.label,
+        chain.name,
+        w.address,
+        a.symbol,
+        a.amount,
+        (a.usdValue === undefined || a.usdValue === null) ? '' : a.usdValue.toFixed(2),
+        (a.change24h === undefined || a.change24h === null) ? '' : a.change24h.toFixed(2)
+      ].map(csvEscape).join(','));
+    });
+  });
+  lines.push(['TOTAL', '', '', '', '', grandTotal.toFixed(2), ''].map(csvEscape).join(','));
+  var csv = '\uFEFF' + lines.join('\n');
+  var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'portfolio-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
 // ---------- Init ----------
 
 loadSettings();
@@ -790,6 +839,8 @@ $('btnToggleHide').addEventListener('click', function () {
 });
 
 $('btnRefresh').addEventListener('click', refreshAll);
+
+$('btnExportCsv').addEventListener('click', exportCsv);
 
 $('btnDemoWallet').addEventListener('click', function () {
   addWallet('Demo Ethereum', 'ethereum', '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045');
